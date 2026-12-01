@@ -1,0 +1,218 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated learner profile and exam goal configuration.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 200 },
+        "targetExam": { "type": "string", "maxLength": 120 },
+        "dailyGoalMinutes": { "type": "number" },
+        "bio": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "targetExam", "dailyGoalMinutes", "bio", "createdAt", "updatedAt"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Persisted workspace and study timer preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "defaultQuestionCount": { "type": "number" },
+        "defaultDurationMinutes": { "type": "number" },
+        "showTimerDuringPractice": { "type": "boolean" },
+        "autoAddWrongQuestions": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "theme", "defaultQuestionCount", "defaultDurationMinutes", "showTimerDuringPractice", "autoAddWrongQuestions", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Exam subject and target practice goal.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "code": { "type": "string", "maxLength": 24 },
+        "description": { "type": "string", "maxLength": 300 },
+        "color": { "type": "string", "maxLength": 24 },
+        "targetQuestions": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "name", "code", "description", "color", "targetQuestions", "createdAt", "updatedAt"]
+    },
+    "Paper": {
+      "title": "Paper",
+      "description": "Uploaded PDF question paper metadata linked to extracted questions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "paperName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "fileSizeBytes": { "type": "number" },
+        "pdfUrl": { "type": "string", "maxLength": 1200 },
+        "totalQuestions": { "type": "number" },
+        "hasAnswerKey": { "type": "boolean" },
+        "extractionStatus": { "type": "string", "enum": ["extracted", "needs_review", "manual"] },
+        "examYear": { "type": "string", "maxLength": 16 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "subjectId", "subjectName", "paperName", "fileName", "fileSizeBytes", "pdfUrl", "totalQuestions", "hasAnswerKey", "extractionStatus", "examYear", "notes", "createdAt", "updatedAt"]
+    },
+    "PdfDocument": {
+      "title": "PdfDocument",
+      "description": "Legacy uploaded PDF document metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "fileSizeBytes": { "type": "number" },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "maxLength": 80 },
+        "examYear": { "type": "string", "maxLength": 16 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "extractionStatus": { "type": "string", "enum": ["stored_for_phase_2", "manual_linked"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "fileName", "fileSizeBytes", "subjectId", "subjectName", "examYear", "notes", "extractionStatus", "createdAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Practice or extracted PDF multiple-choice question with mistake tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "paperId": { "type": "string", "maxLength": 128 },
+        "questionNumber": { "type": "number" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "number" },
+        "answerConfidence": { "type": "string", "enum": ["high", "uncertain", "manual"] },
+        "needsReview": { "type": "boolean" },
+        "explanation": { "type": "string", "maxLength": 1500 },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "sourceType": { "type": "string", "enum": ["pyq", "mock", "custom"] },
+        "examYear": { "type": "string", "maxLength": 16 },
+        "wrongCount": { "type": "number" },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "paperId", "questionNumber", "subjectId", "subjectName", "prompt", "options", "correctIndex", "answerConfidence", "needsReview", "explanation", "difficulty", "sourceType", "examYear", "wrongCount", "resolved", "createdAt", "updatedAt"]
+    },
+    "TestSession": {
+      "title": "TestSession",
+      "description": "Configured mock test or paper-linked test session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "paperId": { "type": "string", "maxLength": 128 },
+        "paperName": { "type": "string", "maxLength": 160 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "maxLength": 80 },
+        "questionIds": { "type": "array" },
+        "durationMinutes": { "type": "number" },
+        "mode": { "type": "string", "enum": ["timed_test", "pyq_practice", "wrong_review", "paper_test"] },
+        "status": { "type": "string", "enum": ["ready", "in_progress", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "paperId", "paperName", "title", "subjectId", "subjectName", "questionIds", "durationMinutes", "mode", "status", "createdAt", "updatedAt"]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Completed test attempt record with score, accuracy, and duration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "testId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "paperId": { "type": "string", "maxLength": 128 },
+        "paperName": { "type": "string", "maxLength": 160 },
+        "testTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "maxLength": 80 },
+        "totalQuestions": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "score": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "wrongCount": { "type": "number" },
+        "skippedCount": { "type": "number" },
+        "accuracyPercent": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "testId", "paperId", "paperName", "testTitle", "subjectId", "subjectName", "totalQuestions", "totalMarks", "score", "correctCount", "wrongCount", "skippedCount", "accuracyPercent", "durationSeconds", "completedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Recent learner study action event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actionType": { "type": "string", "enum": ["subject_added", "pdf_uploaded", "paper_saved", "question_added", "test_created", "test_completed", "wrong_resolved"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "detail": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "actionType", "title", "detail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and study target document."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "User workspace preferences and theme configuration."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Subjects created by the learner."
+    },
+    "/users/{userId}/papers/{paperId}": {
+      "schema": { "$ref": "#/entities/Paper" },
+      "description": "Uploaded PDF question papers linked to extracted questions."
+    },
+    "/users/{userId}/pdfs/{pdfId}": {
+      "schema": { "$ref": "#/entities/PdfDocument" },
+      "description": "Legacy uploaded PDF exam document metadata."
+    },
+    "/users/{userId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Question bank items and paper-extracted MCQs."
+    },
+    "/users/{userId}/tests/{testId}": {
+      "schema": { "$ref": "#/entities/TestSession" },
+      "description": "Configured tests and paper-linked test sessions."
+    },
+    "/users/{userId}/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "Completed test attempt history and accuracy metrics."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Chronological recent activity log."
+    }
+  }
+}

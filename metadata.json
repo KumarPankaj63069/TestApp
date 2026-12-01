@@ -1,0 +1,6 @@
+{
+  "name": "EXAMIFY – Smart Test & PYQ Practice",
+  "description": "A smart exam preparation workspace for managing subjects, organizing PYQ PDFs, building timed mock tests, tracking wrong questions, and analyzing test performance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
